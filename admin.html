@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/notifications.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <link rel="stylesheet" href="assets/css/darkmode.css">
+</head>
+
+<body>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <h2>🛒 Mini Amazon</h2>
+
+      <ul>
+        <li id="dashboardMenu" class="active">
+          <i class="fa-solid fa-gauge"></i> Dashboard
+        </li>
+        <li id="productsMenu">
+          <i class="fa-solid fa-box"></i> Products
+        </li>
+        <li id="ordersMenu">
+          <i class="fa-solid fa-cart-shopping"></i> Orders
+        </li>
+        <li id="usersMenu">
+          <i class="fa-solid fa-users"></i> Users
+        </li>
+        <li id="reviewsMenu">
+          <i class="fa-solid fa-star"></i> Reviews
+        </li>
+        <li id="analyticsMenu">
+          <i class="fa-solid fa-chart-column"></i> Analytics
+        </li>
+        <li id="profileMenu">
+          <i class="fa-solid fa-user-shield"></i> Profile & Settings
+        </li>
+        <li id="logoutBtn">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <section id="productsSection" class="adminSection" style="display:none">
+        <div class="sectionHeader">
+          <div>
+            <h2>Products Management</h2>
+            <p>Manage all products in your Mini Amazon Store.</p>
+          </div>
+
+          <button id="addProductBtn" class="primaryButton" type="button">
+            <i class="fa-solid fa-plus"></i> Add Product
+          </button>
+        </div>
+
+        <div class="productToolbar">
+          <input type="search" id="productSearch" placeholder="🔎 Search product...">
+
+          <select id="productCategoryFilter">
+            <option value="all">All</option>
+            <option value="Men">👔 Men</option>
+            <option value="Women">👗 Women</option>
+            <option value="Electronics">💻 Electronics</option>
+            <option value="Jewelry">💍 Jewelry</option>
+            <option value="Home & Kitchen">🍳 Home & Kitchen</option>
+            <option value="Fitness">🏋️ Fitness</option>
+          </select>
+
+          <select id="productSort">
+            <option value="default">Sort By</option>
+            <option value="nameAsc">Name: A → Z</option>
+            <option value="nameDesc">Name: Z → A</option>
+            <option value="priceLow">Price: Low → High</option>
+            <option value="priceHigh">Price: High → Low</option>
+            <option value="stockLow">Stock: Low → High</option>
+            <option value="stockHigh">Stock: High → Low</option>
+          </select>
+        </div>
+
+        <div class="tableContainer">
+          <table class="adminTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Image</th>
+                <th>Product</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="productTableBody"></tbody>
+          </table>
+          <div id="productPagination" class="product-pagination"></div>
+        </div>
+      </section>
+
+      <section id="dashboardSection">
+        <div class="topBar">
+          <div>
+            <h1>Dashboard</h1>
+            <p>Welcome back, Er. Huzam Khurshid Wani 👋</p>
+          </div>
+
+          <div class="topRight">
+            <div class="dateTime">
+              <span id="currentDate"></span>
+              <span id="currentTime"></span>
+            </div>
+
+            <button id="darkModeBtn" class="darkModeButton" type="button"
+              aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
+
+            <button id="adminNotificationBtn" class="notificationBtn" type="button"
+              aria-label="Notifications">
+              🔔
+              <span id="adminNotifyDot" class="notifyDot"></span>
+            </button>
+
+            <div class="adminProfileWrapper">
+              <button type="button" id="adminProfileBtn" class="adminProfile"
+                aria-label="Open admin profile menu">
+                <img id="adminHeaderProfileImage"
+                  src="https://ui-avatars.com/api/?name=Admin&background=ff9900&color=ffffff"
+                  alt="Administrator">
+                <div>
+                  <h4 id="adminProfileName">Administrator</h4>
+                  <small>Super Admin</small>
+                </div>
+                <i class="fa-solid fa-chevron-down profileArrow"></i>
+              </button>
+
+              <div id="adminProfileDropdown" class="adminProfileDropdown">
+                <div class="profileDropdownHeader">
+                  <img id="dropdownProfileImage"
+                    src="https://ui-avatars.com/api/?name=Admin&background=ff9900&color=ffffff"
+                    alt="Admin">
+                  <div>
+                    <strong id="dropdownProfileName">Administrator</strong>
+                    <small>Super Admin</small>
+                  </div>
+                </div>
+
+                <div class="profileDropdownDivider"></div>
+
+                <button type="button" class="profileDropdownItem" id="profileSettingsBtn">
+                  <i class="fa-solid fa-user-gear"></i>
+                  <span>Profile & Settings</span>
+                </button>
+
+                <button type="button" class="profileDropdownItem" id="profileDashboardBtn">
+                  <i class="fa-solid fa-gauge"></i>
+                  <span>Dashboard</span>
+                </button>
+
+                <div class="profileDropdownDivider"></div>
+
+                <button type="button" class="profileDropdownItem logoutDropdownBtn"
+                  id="profileLogoutBtn">
+                  <i class="fa-solid fa-right-from-bracket"></i>
+                  <span>Logout</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mobileDashboardPanel">
+
+          <div class="mobileWelcome">
+
+            <div class="mobileWelcomeIcon">
+              <i class="fa-solid fa-user-shield"></i>
+            </div>
+
+            <div>
+              <h2>Welcome, Admin 👋</h2>
+              <p>Manage your Mini Amazon Store from here.</p>
+            </div>
+
+          </div>
+
+
+          <div class="mobileQuickActions">
+
+            <button type="button" id="mobileProductsBtn">
+              <i class="fa-solid fa-box"></i>
+              <span>Products</span>
+            </button>
+
+            <button type="button" id="mobileOrdersBtn">
+              <i class="fa-solid fa-cart-shopping"></i>
+              <span>Orders</span>
+            </button>
+
+            <button type="button" id="mobileUsersBtn">
+              <i class="fa-solid fa-users"></i>
+              <span>Users</span>
+            </button>
+
+            <button type="button" id="mobileAnalyticsBtn">
+              <i class="fa-solid fa-chart-column"></i>
+              <span>Analytics</span>
+            </button>
+
+          </div>
+
+        </div>
+        <div class="cards">
+          <div class="card">
+            <h3>Total Users</h3>
+            <h2 id="totalUsers">0</h2>
+          </div>
+          <div class="card">
+            <h3>Total Products</h3>
+            <h2 id="totalProducts">0</h2>
+            <ul id="productPreview"></ul>
+          </div>
+          <div class="card">
+            <h3>Total Orders</h3>
+            <h2 id="totalOrders">0</h2>
+          </div>
+          <div class="card">
+            <h3>Total Revenue</h3>
+            <h2 id="totalRevenue">₹0</h2>
+          </div>
+        </div>
+      </section>
+
+      <section id="ordersSection" class="adminSection" style="display:none">
+        <div class="sectionHeader">
+          <div>
+            <h2>Orders Management</h2>
+            <p>Manage orders and view complete customer details.</p>
+          </div>
+        </div>
+
+        <div class="tableResponsive">
+          <table class="productTable">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer Name</th>
+                <th>Action</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody">
+              <tr><td colspan="4" class="noData">No Orders Found</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="usersSection" class="adminSection" style="display:none">
+        <div class="sectionHeader">
+          <h2>Registered Users</h2>
+        </div>
+
+        <div class="tableResponsive">
+          <table class="productTable">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody">
+              <tr><td colspan="3" class="noData">No Users Found</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="reviewsSection" class="adminSection" style="display:none">
+        <div class="sectionHeader">
+          <div>
+            <h2>Customer Reviews</h2>
+            <p>View and manage customer product reviews.</p>
+          </div>
+        </div>
+
+        <div class="tableResponsive">
+          <table class="productTable">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Customer</th>
+                <th>Rating</th>
+                <th>Review</th>
+                <th>Date</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="reviewsTableBody">
+              <tr><td colspan="6" class="noData">No Reviews Found</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="analyticsSection" class="adminSection" style="display:none">
+
+  <!-- ==============================
+       ANALYTICS HEADER
+  =============================== -->
+  <div class="sectionHeader analyticsHeader">
+
+    <div>
+      <h2>Analytics Dashboard</h2>
+      <p>Monitor your store performance, orders, customers and products.</p>
+    </div>
+
+    <div class="analyticsFilter">
+      <label for="analyticsPeriod">Period</label>
+
+      <select id="analyticsPeriod">
+        <option value="all">All Time</option>
+        <option value="7">Last 7 Days</option>
+        <option value="30">Last 30 Days</option>
+        <option value="90">Last 3 Months</option>
+        <option value="180">Last 6 Months</option>
+        <option value="365">Last Year</option>
+      </select>
+    </div>
+
+  </div>
+
+
+  <!-- ==============================
+       ANALYTICS SUMMARY CARDS
+  =============================== -->
+  <div class="analyticsCards">
+
+    <div class="analyticsCard revenueCard">
+      <div class="analyticsCardIcon">
+        <i class="fa-solid fa-indian-rupee-sign"></i>
+      </div>
+
+      <div class="analyticsCardContent">
+        <span>Total Revenue</span>
+        <h2 id="analyticsRevenue">₹0</h2>
+        <small id="revenueGrowth">All time</small>
+      </div>
+    </div>
+
+
+    <div class="analyticsCard ordersCard">
+      <div class="analyticsCardIcon">
+        <i class="fa-solid fa-cart-shopping"></i>
+      </div>
+
+      <div class="analyticsCardContent">
+        <span>Total Orders</span>
+        <h2 id="analyticsOrders">0</h2>
+        <small id="ordersGrowth">All time</small>
+      </div>
+    </div>
+
+
+    <div class="analyticsCard usersCard">
+      <div class="analyticsCardIcon">
+        <i class="fa-solid fa-users"></i>
+      </div>
+
+      <div class="analyticsCardContent">
+        <span>Total Customers</span>
+        <h2 id="analyticsUsers">0</h2>
+        <small id="customerGrowth">Registered users</small>
+      </div>
+    </div>
+
+
+    <div class="analyticsCard productsCard">
+      <div class="analyticsCardIcon">
+        <i class="fa-solid fa-box"></i>
+      </div>
+
+      <div class="analyticsCardContent">
+        <span>Total Products</span>
+        <h2 id="analyticsProducts">0</h2>
+        <small id="productStatusText">Available products</small>
+      </div>
+    </div>
+
+
+    <div class="analyticsCard averageCard">
+      <div class="analyticsCardIcon">
+        <i class="fa-solid fa-chart-line"></i>
+      </div>
+
+      <div class="analyticsCardContent">
+        <span>Average Order Value</span>
+        <h2 id="averageOrderValue">₹0</h2>
+        <small>Per order</small>
+      </div>
+    </div>
+
+
+    <div class="analyticsCard completedCard">
+      <div class="analyticsCardIcon">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+
+      <div class="analyticsCardContent">
+        <span>Completed Orders</span>
+        <h2 id="completedOrders">0</h2>
+        <small id="completionRate">0% completion rate</small>
+      </div>
+    </div>
+
+  </div>
+
+
+  <!-- ==============================
+       ORDER STATUS
+  =============================== -->
+  <div class="analyticsGrid">
+
+    <div class="analyticsPanel">
+
+      <div class="analyticsPanelHeader">
+        <div>
+          <h3>Order Statistics</h3>
+          <p>Current order status distribution.</p>
+        </div>
+      </div>
+
+      <div class="orderStatistics">
+
+        <div class="orderStatItem">
+          <span class="orderStatLabel">
+            <span class="statusDot pending"></span>
+            Pending
+          </span>
+
+          <strong id="pendingOrders">0</strong>
+        </div>
+
+
+        <div class="orderStatItem">
+          <span class="orderStatLabel">
+            <span class="statusDot processing"></span>
+            Processing
+          </span>
+
+          <strong id="processingOrders">0</strong>
+        </div>
+
+
+        <div class="orderStatItem">
+          <span class="orderStatLabel">
+            <span class="statusDot shipped"></span>
+            Shipped
+          </span>
+
+          <strong id="shippedOrders">0</strong>
+        </div>
+
+
+        <div class="orderStatItem">
+          <span class="orderStatLabel">
+            <span class="statusDot dispatched"></span>
+            Dispatched
+          </span>
+
+          <strong id="dispatchedOrders">0</strong>
+        </div>
+
+
+        <div class="orderStatItem">
+          <span class="orderStatLabel">
+            <span class="statusDot delivered"></span>
+            Delivered
+          </span>
+
+          <strong id="deliveredOrders">0</strong>
+        </div>
+
+
+        <div class="orderStatItem">
+          <span class="orderStatLabel">
+            <span class="statusDot cancelled"></span>
+            Cancelled
+          </span>
+
+          <strong id="cancelledOrders">0</strong>
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- ==============================
+         BEST SELLING PRODUCTS
+    =============================== -->
+
+    <div class="analyticsPanel">
+
+      <div class="analyticsPanelHeader">
+        <div>
+          <h3>🏆 Best Selling Products</h3>
+          <p>Top products based on quantity sold.</p>
+        </div>
+      </div>
+
+      <div class="bestSellingContainer">
+
+        <ol id="bestSellingProducts" class="bestSellingProducts">
+          <li class="analyticsEmpty">
+            No sales yet
+          </li>
+        </ol>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ==============================
+       SALES & CATEGORY ANALYTICS
+  =============================== -->
+  <div class="analyticsGrid">
+
+    <div class="analyticsPanel salesPanel">
+
+      <div class="analyticsPanelHeader">
+
+        <div>
+          <h3>Sales Overview</h3>
+          <p>Revenue and order performance.</p>
+        </div>
+
+      </div>
+
+      <div class="salesChartContainer">
+        <canvas id="salesChart"></canvas>
+
+        <div id="salesChartEmpty" class="analyticsEmpty">
+          No sales data available.
+        </div>
+      </div>
+
+    </div>
+
+
+    <div class="analyticsPanel">
+
+      <div class="analyticsPanelHeader">
+
+        <div>
+          <h3>Category Performance</h3>
+          <p>Products and sales by category.</p>
+        </div>
+
+      </div>
+
+      <div id="categoryAnalytics" class="categoryAnalytics">
+
+        <div class="analyticsEmpty">
+          No category data available.
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ==============================
+       RECENT ORDERS
+  =============================== -->
+  <div class="analyticsPanel recentOrdersPanel">
+
+    <div class="analyticsPanelHeader">
+
+      <div>
+        <h3>Recent Orders</h3>
+        <p>Latest customer orders.</p>
+      </div>
+
+      <button
+        type="button"
+        id="viewAllAnalyticsOrders"
+        class="actionButton">
+        View All Orders
+      </button>
+
+    </div>
+
+
+    <div class="tableResponsive">
+
+      <table class="productTable analyticsOrdersTable">
+
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Amount</th>
+            <th>Payment</th>
+            <th>Date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody id="recentOrdersTableBody">
+
+          <tr>
+            <td colspan="6" class="noData">
+              No Orders Found
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+
+  <!-- ==============================
+       INVENTORY SUMMARY
+  =============================== -->
+  <div class="analyticsGrid inventoryAnalyticsGrid">
+
+    <div class="analyticsPanel">
+
+      <div class="analyticsPanelHeader">
+
+        <div>
+          <h3>Inventory Overview</h3>
+          <p>Current product stock status.</p>
+        </div>
+
+      </div>
+
+      <div class="inventoryStats">
+
+        <div class="inventoryStat">
+          <span>In Stock</span>
+          <strong id="inStockProducts">0</strong>
+        </div>
+
+        <div class="inventoryStat">
+          <span>Low Stock</span>
+          <strong id="lowStockProducts">0</strong>
+        </div>
+
+        <div class="inventoryStat">
+          <span>Out of Stock</span>
+          <strong id="outOfStockProducts">0</strong>
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="analyticsPanel">
+
+      <div class="analyticsPanelHeader">
+
+        <div>
+          <h3>Customer Overview</h3>
+          <p>Customer activity summary.</p>
+        </div>
+
+      </div>
+
+      <div class="customerAnalytics">
+
+        <div class="customerStat">
+          <span>Total Customers</span>
+          <strong id="analyticsCustomerCount">0</strong>
+        </div>
+
+        <div class="customerStat">
+          <span>Customers With Orders</span>
+          <strong id="customersWithOrders">0</strong>
+        </div>
+
+        <div class="customerStat">
+          <span>Average Orders / Customer</span>
+          <strong id="averageOrdersPerCustomer">0</strong>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+      <section id="profileSection" class="adminSection" style="display:none">
+        <div class="sectionHeader">
+          <div>
+            <h2>Admin Profile & Settings</h2>
+            <p>Manage your administrator profile and dashboard settings.</p>
+          </div>
+        </div>
+
+        <div class="admin-settings-container">
+          <div class="settings-card">
+            <div class="settings-card-header">
+              <div>
+                <h3><i class="fa-solid fa-user-shield"></i> Admin Profile</h3>
+                <p>Update your administrator information.</p>
+              </div>
+            </div>
+
+            <div class="profile-settings-content">
+              <div class="profile-image-section">
+                <img id="adminProfileImage"
+                  src="https://ui-avatars.com/api/?name=Admin&background=ff9900&color=ffffff"
+                  alt="Admin Profile">
+
+                <label for="adminProfileImageFile" class="profile-image-button">
+                  <i class="fa-solid fa-camera"></i> Change Photo
+                </label>
+
+                <input type="file" id="adminProfileImageFile" accept="image/*" hidden>
+              </div>
+
+              <div class="profile-fields">
+                <div class="setting-field">
+                  <label for="adminName">Admin Name</label>
+                  <input type="text" id="adminName" placeholder="Enter admin name">
+                </div>
+
+                <div class="setting-field">
+                  <label for="adminEmail">Admin Email</label>
+                  <input type="email" id="adminEmail" placeholder="Enter admin email">
+                </div>
+
+                <div class="setting-field">
+                  <label for="adminRole">Role</label>
+                  <input type="text" id="adminRole" value="Super Admin" readonly>
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-actions">
+              <button type="button" id="saveAdminProfileBtn" class="primaryButton">
+                <i class="fa-solid fa-floppy-disk"></i> Save Profile
+              </button>
+            </div>
+          </div>
+
+          <div class="settings-card">
+            <div class="settings-card-header">
+              <div>
+                <h3><i class="fa-solid fa-lock"></i> Change Password</h3>
+                <p>Change your administrator login password.</p>
+              </div>
+            </div>
+
+            <div class="setting-field">
+              <label for="currentAdminPassword">Current Password</label>
+              <div class="password-input-wrapper">
+                <input type="password" id="currentAdminPassword"
+                  placeholder="Enter current password">
+                <button type="button" class="password-toggle"
+                  data-password-target="currentAdminPassword"
+                  aria-label="Show password">
+                  <i class="fa-solid fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="setting-field">
+              <label for="newAdminPassword">New Password</label>
+              <div class="password-input-wrapper">
+                <input type="password" id="newAdminPassword"
+                  placeholder="Enter new password">
+                <button type="button" class="password-toggle"
+                  data-password-target="newAdminPassword"
+                  aria-label="Show password">
+                  <i class="fa-solid fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="setting-field">
+              <label for="confirmAdminPassword">Confirm New Password</label>
+              <div class="password-input-wrapper">
+                <input type="password" id="confirmAdminPassword"
+                  placeholder="Confirm new password">
+                <button type="button" class="password-toggle"
+                  data-password-target="confirmAdminPassword"
+                  aria-label="Show password">
+                  <i class="fa-solid fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="settings-actions">
+              <button type="button" id="changeAdminPasswordBtn" class="primaryButton">
+                <i class="fa-solid fa-key"></i> Change Password
+              </button>
+            </div>
+          </div>
+
+          <div class="settings-card">
+            <div class="settings-card-header">
+              <div>
+                <h3><i class="fa-solid fa-sliders"></i> Dashboard Settings</h3>
+                <p>Customize your admin dashboard experience.</p>
+              </div>
+            </div>
+
+            <div class="settings-options">
+              <div class="setting-option">
+                <div>
+                  <strong>Dark Mode</strong>
+                  <small>Use dark mode throughout the admin panel.</small>
+                </div>
+                <label class="settings-switch">
+                  <input type="checkbox" id="adminDarkModeSetting">
+                  <span></span>
+                </label>
+              </div>
+
+              <div class="setting-option">
+                <div>
+                  <strong>Notifications</strong>
+                  <small>Enable admin dashboard notifications.</small>
+                </div>
+                <label class="settings-switch">
+                  <input type="checkbox" id="adminNotificationSetting" checked>
+                  <span></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-card account-info-card">
+            <div class="settings-card-header">
+              <h3><i class="fa-solid fa-circle-info"></i> Account Information</h3>
+            </div>
+
+            <div class="account-information">
+              <div><span>Account Type</span><strong>Administrator</strong></div>
+              <div><span>Access Level</span><strong>Super Admin</strong></div>
+              <div><span>Session Status</span><strong class="session-active">● Active</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div id="otpModal" class="otp-modal" aria-hidden="true" hidden></div>
+
+      <div id="productModal" class="modal">
+        <div class="modalContent">
+          <h2 id="modalTitle">Add Product</h2>
+
+          <label for="productName">Product Name</label>
+          <input type="text" id="productName">
+
+          <label for="productCategory">Category</label>
+          <select id="productCategory">
+            <option value="">Select Category</option>
+            <option value="Men">👔 Men</option>
+            <option value="Women">👗 Women</option>
+            <option value="Electronics">💻 Electronics</option>
+            <option value="Jewelry">💍 Jewelry</option>
+            <option value="Home & Kitchen">🍳 Home & Kitchen</option>
+            <option value="Fitness">🏋️ Fitness</option>
+          </select>
+
+<label for="productPrice">Original Price (₹)</label>
+<input
+    type="number"
+    id="productPrice"
+    min="0"
+    step="0.01"
+    placeholder="Enter original price"
+>
+
+<label for="productDiscount">Discount (%)</label>
+<input
+    type="number"
+    id="productDiscount"
+    min="0"
+    max="100"
+    step="1"
+    value="0"
+    placeholder="Enter discount percentage"
+>
+
+<div class="discountPreview">
+    <div>
+        <span>Sale Price</span>
+        <strong id="productSalePrice">₹0</strong>
+    </div>
+
+    <div>
+        <span>You Save</span>
+        <strong id="productSavings">₹0</strong>
+    </div>
+</div>
+
+<label for="productImageFile">Product Image</label>
+          <input type="file" id="productImageFile" accept="image/*">
+
+          <img id="imagePreview" src="" alt="Product Preview">
+
+          <label for="productRating">Rating</label>
+          <input type="number" id="productRating" min="1" max="5">
+
+          <label for="productStock">Stock</label>
+          <input type="number" id="productStock" min="0">
+
+          <div class="modalButtons">
+            <button id="saveProductBtn" class="primaryButton" type="button">Save</button>
+            <button id="cancelProductBtn" class="actionButton dangerButton" type="button">
+              Cancel
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/toast.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/userNotifications.js"></script>
+  <script src="assets/js/adminNotifications.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>

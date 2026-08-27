@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mini Amazon Store</title>
+<link rel="stylesheet" href="assets/css/toast.css">
+<link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<link rel="stylesheet" href="assets/css/style.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        <h1 id="logo" title="Go to Home">🛒 Mini Amazon</h1>
+    </div>
+
+    <div class="search-box">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search products..."
+        >
+    </div>
+    <div class="cart">
+
+        <div class="user-profile">
+
+            <button id="profileBtn">
+
+                <img
+                    id="headerProfileImage"
+                    src="https://ui-avatars.com/api/?name=User&background=ff9900&color=ffffff&size=100"
+                    alt="Profile"
+                >
+
+                <span id="profileName">Guest</span>
+
+                <span>▼</span>
+
+            </button>
+
+            
+            <div id="profileMenu" class="profile-menu">
+
+                <div class="profile-info">
+
+                    <img
+                        id="menuProfileImage"
+                        src="https://ui-avatars.com/api/?name=User"
+                        alt="Profile"
+                    >
+
+                    <div>
+                        <h3 id="profileNameMenu"></h3>
+                        <p id="profileEmail"></p>
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <a href="profile.html">👤 My Profile</a>
+                <a href="orders.html">📦 My Orders</a>
+                <a href="wishlist.html">❤️ Wishlist</a>
+                <a href="profile.html">⚙ Settings</a>
+
+                <button id="logoutBtn">
+                    🚪 Logout
+                </button>
+
+            </div>
+
+        </div>
+
+        <button
+            id="darkModeBtn"
+            class="dark-mode-btn"
+            aria-label="Toggle dark mode"
+        >
+            🌙
+        </button>
+        <div class="notification-wrapper">
+
+<button
+    id="notificationBtn"
+    aria-label="Notifications"
+    title="Notifications"
+>
+
+    🔔
+
+    <span id="notificationCount">
+        0
+    </span>
+
+</button>
+
+
+    <div id="notificationDropdown"
+         class="notification-dropdown">
+
+        <div class="notification-header">
+
+            <h3>Notifications</h3>
+
+            <button id="clearNotifications">
+                Clear
+            </button>
+
+        </div>
+
+
+        <div id="notificationList">
+
+            <p class="noNotification">
+                No notifications
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<button id="wishlistBtn" aria-label="Wishlist" title="Wishlist">
+    ❤️
+    <span id="wishlistCount">0</span>
+</button>
+        
+        <button id="cartBtn">
+            🛒 Cart
+            <span id="cartCount">0</span>
+        </button>
+
+    </div>
+
+</header>
+
+     <!-- MAIN CONTENT -->
+<main id="mainContent">
+
+    <section class="categories">
+
+        <button class="active" data-category="All">
+            All
+        </button>
+
+        <button data-category="Men">
+            👔 Men
+        </button>
+
+        <button data-category="Women">
+            👗 Women
+        </button>
+
+        <button data-category="Electronics">
+            💻 Electronics
+        </button>
+
+        <button data-category="Jewelry">
+            💍 Jewelry
+        </button>
+
+        <button data-category="Home & Kitchen">
+            🍳 Home & Kitchen
+        </button>
+
+        <button data-category="Fitness">
+            🏋️ Fitness
+        </button>
+
+    </section>
+
+    <div id="products" class="product-container"></div>
+
+</main>
+
+
+<footer class="footer">
+
+    <div class="footer-top">
+
+        <div class="footer-column">
+
+            <h3>Mini Amazon</h3>
+
+            <p>
+                Shop smart with quality products at affordable prices.
+                Fast delivery, secure payments, and trusted service.
+            </p>
+
+        </div>
+
+        <div class="footer-column">
+
+            <h3>Quick Links</h3>
+
+            <a href="index.html">Home</a>
+            <a href="cart.html">Cart</a>
+            <a href="wishlist.html">Wishlist</a>
+            <a href="checkout.html">Checkout</a>
+
+        </div>
+
+        <div class="footer-column">
+
+            <h3>Customer Service</h3>
+
+            <a href="#">Help Center</a>
+            <a href="#">Returns</a>
+            <a href="#">Shipping</a>
+            <a href="track-order.html">📦 Track Order</a>
+
+        </div>
+
+        <div class="footer-column">
+            <h3>My Account</h3>
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+            <a href="orders.html">My Orders</a>
+            <a href="#">Settings</a>
+        </div> 
+
+        <div class="footer-column">
+
+            <h3>Follow Us</h3>
+
+            <div class="socialIcons">
+
+                <a
+                    href="https://www.facebook.com/share/1924QHUTeP/"
+                    target="_blank"
+                    class="facebook"
+                    aria-label="Facebook"
+                >
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+
+                <a
+                    href="https://www.instagram.com/huzam_khurshid_wani?igsh=MWhwcjg1ZWZ2ZzcxZA=="
+                    target="_blank"
+                    class="instagram"
+                    aria-label="Instagram"
+                >
+                    <i class="fab fa-instagram"></i>
+                </a>
+
+                <a
+                    href="https://wa.me/"
+                    target="_blank"
+                    class="whatsapp"
+                    aria-label="WhatsApp"
+                >
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+
+                <a
+                    href="https://x.com/WaNiHuZaM1"
+                    target="_blank"
+                    class="twitter"
+                    aria-label="Twitter"
+                >
+                    <i class="fab fa-x-twitter"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <hr>
+
+    <div class="footer-bottom">
+
+        <p>
+            © 2026 Mini Amazon Store |
+            Designed & Developed by
+            <strong>Er. Huzam Khurshid Wani</strong>
+        </p>
+
+        <p>
+            Secure Shopping • Fast Delivery • Trusted Service
+        </p>
+
+    </div>
+
+</footer>
+
+<script src="assets/js/toast.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/userNotifications.js"></script>
+
+<script src="assets/js/products.js"></script>
+<script src="assets/js/cartFunctions.js"></script>
+<script src="assets/js/wishlistFunctions.js"></script>
+
+<script src="assets/js/script.js"></script>
+
+
+</body>
+
+</html>

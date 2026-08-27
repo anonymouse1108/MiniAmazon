@@ -1,0 +1,90 @@
+/* =========================
+   DARK MODE
+========================= */
+
+body,
+.card,
+.adminSection,
+.modalContent,
+input,
+select,
+textarea,
+.adminTable,
+.productTable,
+button {
+    transition: .3s;
+}
+
+/* Dark Mode Button */
+
+.darkModeButton{
+    width:45px;
+    height:45px;
+    border:none;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:20px;
+}
+
+/* Dark Theme */
+
+body.dark-mode{
+    background:#121826;
+    color:#fff;
+}
+
+/* Containers */
+
+body.dark-mode .content,
+body.dark-mode .card,
+body.dark-mode .adminSection,
+body.dark-mode .modalContent,
+body.dark-mode .adminTable,
+body.dark-mode .productTable{
+    background:#1f2937;
+    color:#fff;
+}
+
+/* Inputs */
+
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea{
+    background:#111827;
+    color:#fff;
+    border:1px solid #444;
+}
+
+/* Tables */
+
+body.dark-mode th,
+body.dark-mode td{
+    color:#fff;
+    border-color:#444;
+}
+
+body.dark-mode tr:hover{
+    background:#2d3748;
+}
+
+/* Text */
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode p,
+body.dark-mode label{
+    color:#fff;
+}
+
+/* Buttons */
+
+body.dark-mode button{
+    background:#374151;
+    color:#fff;
+}
+
+body.dark-mode button:hover{
+    background:#4b5563;
+}

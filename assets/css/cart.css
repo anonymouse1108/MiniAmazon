@@ -1,0 +1,484 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+:root {
+    --navy: #131921;
+    --navy-light: #232f3e;
+    --orange: #ff9900;
+    --orange-dark: #e68a00;
+    --page-bg: #eaeded;
+    --white: #ffffff;
+    --text: #222;
+    --muted: #666;
+    --shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f5f7fb, #eef2f7);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+header {
+    background: linear-gradient(135deg, var(--navy), var(--navy-light));
+    color: var(--white);
+    padding: 18px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+}
+
+.logo {
+    font-size: clamp(24px, 3vw, 32px);
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.logo:hover {
+    color: var(--orange);
+}
+
+.backBtn {
+    text-decoration: none;
+    color: var(--white);
+    background: linear-gradient(135deg, var(--orange), #ffb347);
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.backBtn:hover {
+    background: linear-gradient(135deg, var(--orange-dark), var(--orange));
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px rgba(255, 153, 0, 0.22);
+}
+
+.container {
+    width: min(95%, 1400px);
+    margin: 30px auto;
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+}
+
+#cartItems {
+    flex: 3;
+    min-width: 0;
+}
+
+.cart-card {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    background: var(--white);
+    border-radius: 18px;
+    padding: 22px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cart-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+}
+
+.cart-card img {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.cart-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.cart-info h2 {
+    font-size: clamp(20px, 2.5vw, 30px);
+    margin-bottom: 10px;
+    line-height: 1.25;
+}
+
+.cart-info h3 {
+    color: #b12704;
+    font-size: clamp(22px, 2.2vw, 28px);
+    margin-bottom: 16px;
+}
+
+.quantity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 18px 0;
+    flex-wrap: wrap;
+}
+
+.quantity button {
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: var(--orange);
+    color: var(--white);
+    font-size: 22px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.quantity button:hover {
+    background: var(--orange-dark);
+    transform: scale(1.05);
+}
+
+.quantity span {
+    font-size: 22px;
+    font-weight: bold;
+    min-width: 28px;
+    text-align: center;
+}
+
+.subtotal {
+    color: #008000;
+    font-size: clamp(18px, 2vw, 24px);
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+.removeBtn {
+    background: #d62828;
+    color: var(--white);
+    border: none;
+    padding: 12px 22px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.2s ease;
+}
+
+.removeBtn:hover {
+    background: #a4161a;
+    transform: translateY(-1px);
+}
+
+.totalBox {
+    flex: 1;
+    background: var(--white);
+    padding: 24px;
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 20px;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.totalBox h2 {
+    margin-bottom: 16px;
+    font-size: 22px;
+}
+
+.totalBox h1 {
+    color: #b12704;
+    margin: 18px 0 22px;
+    font-size: clamp(24px, 2.8vw, 32px);
+}
+
+.checkoutBtn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--orange), #ffb347);
+    color: #111;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.checkoutBtn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px rgba(255, 153, 0, 0.22);
+}
+
+.footer {
+    background: var(--navy);
+    color: var(--white);
+    margin-top: 60px;
+}
+
+.footer-top {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+    padding: 45px 8%;
+}
+
+.footer-column h3 {
+    color: var(--orange);
+    margin-bottom: 18px;
+    font-size: 22px;
+}
+
+.footer-column p {
+    color: #ddd;
+    line-height: 1.8;
+}
+
+.footer-column a {
+    display: block;
+    color: #ddd;
+    text-decoration: none;
+    margin: 10px 0;
+    transition: 0.3s;
+}
+
+.footer-column a:hover {
+    color: var(--orange);
+    transform: translateX(6px);
+}
+
+.socialIcons {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.socialIcons a {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 22px;
+    color: var(--white);
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.socialIcons a:hover {
+    transform: translateY(-6px) scale(1.08);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.facebook {
+    background: #1877f2;
+}
+
+.instagram {
+    background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af, #515bd4);
+}
+
+.whatsapp {
+    background: #25d366;
+}
+
+.twitter {
+    background: #000;
+}
+
+.footer hr {
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding: 25px;
+}
+
+.footer-bottom p {
+    margin: 8px 0;
+    color: #ddd;
+}
+
+.footer-bottom strong {
+    color: var(--orange);
+}
+
+@media (max-width: 1200px) {
+    .container {
+        width: 95%;
+    }
+
+    .cart-card img {
+        width: 160px;
+        height: 160px;
+    }
+}
+
+@media (max-width: 992px) {
+    header {
+        padding: 18px 20px;
+    }
+
+    .container {
+        flex-direction: column;
+    }
+
+    #cartItems {
+        width: 100%;
+    }
+
+    .totalBox {
+        position: static;
+        width: 100%;
+    }
+
+    .cart-card {
+        align-items: flex-start;
+    }
+
+    .cart-card img {
+        width: 150px;
+        height: 150px;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+        padding: 16px;
+    }
+
+    .backBtn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .container {
+        width: 96%;
+        margin: 18px auto;
+    }
+
+    .cart-card {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+        padding: 18px;
+    }
+
+    .cart-card img {
+        width: 140px;
+        height: 140px;
+        margin: 0;
+    }
+
+    .cart-info {
+        width: 100%;
+    }
+
+    .quantity {
+        justify-content: center;
+    }
+
+    .removeBtn {
+        width: 100%;
+    }
+
+    .footer-top {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .socialIcons {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        padding: 14px;
+    }
+
+    .logo {
+        font-size: 24px;
+    }
+
+    .container {
+        width: 100%;
+        padding: 10px;
+        margin: 12px auto;
+    }
+
+    .cart-card {
+        padding: 14px;
+        border-radius: 14px;
+    }
+
+    .cart-card img {
+        width: 110px;
+        height: 110px;
+    }
+
+    .cart-info h2 {
+        font-size: 20px;
+    }
+
+    .quantity {
+        gap: 10px;
+    }
+
+    .quantity button {
+        width: 36px;
+        height: 36px;
+        font-size: 18px;
+    }
+
+    .quantity span {
+        font-size: 18px;
+    }
+
+    .subtotal {
+        font-size: 18px;
+    }
+
+    .removeBtn {
+        font-size: 14px;
+        padding: 12px;
+    }
+
+    .totalBox {
+        padding: 18px;
+    }
+
+    .totalBox h2 {
+        font-size: 20px;
+    }
+
+    .checkoutBtn {
+        padding: 14px;
+        font-size: 16px;
+    }
+
+    .footer-top {
+        padding: 30px 16px;
+    }
+
+    .footer-column h3 {
+        font-size: 20px;
+    }
+
+    .footer-bottom {
+        padding: 20px;
+    }
+
+    .footer-bottom p {
+        font-size: 14px;
+    }
+}

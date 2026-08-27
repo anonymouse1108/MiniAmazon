@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<title>Order Successful</title>
+<link rel="stylesheet" href="assets/css/toast.css">
+<link rel="stylesheet" href="assets/css/style.css">
+
+<style>
+
+body{
+
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+background:#eaeded;
+
+}
+
+.success{
+
+background:white;
+padding:50px;
+border-radius:15px;
+text-align:center;
+box-shadow:0 5px 20px rgba(0,0,0,.2);
+
+}
+
+.success h1{
+
+color:green;
+margin-bottom:20px;
+
+}
+
+.success p{
+
+font-size:20px;
+
+}
+
+button{
+
+margin-top:30px;
+padding:15px 35px;
+font-size:18px;
+background:#ff9900;
+border:none;
+border-radius:8px;
+cursor:pointer;
+
+}
+
+button:hover{
+
+background:#e68a00;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="success">
+
+<h1>
+🎉 Order Placed Successfully
+</h1>
+
+<p id="orderNumber"></p>
+
+<button onclick="window.location='index.html'">
+
+Continue Shopping
+
+</button>
+
+</div>
+
+<script>
+
+document.getElementById("orderNumber").innerHTML=
+
+"Order ID : <b>"+localStorage.getItem("latestOrder")+"</b>";
+
+</script>
+
+</body>
+
+</html>

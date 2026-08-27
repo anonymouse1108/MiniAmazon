@@ -1,0 +1,293 @@
+/* Admin notification dropdown */
+
+.adminNotificationOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  pointer-events: none;
+  background: transparent;
+}
+
+.adminNotificationModal {
+  position: absolute;
+  top: 76px;
+  right: 24px;
+  display: flex;
+  width: min(420px, calc(100vw - 30px));
+  max-height: min(620px, calc(100vh - 100px));
+  flex-direction: column;
+  overflow: hidden;
+  pointer-events: auto;
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 18px;
+  background: var(--surface, #ffffff);
+  color: var(--text, #172033);
+  box-shadow: 0 24px 70px rgb(15 23 42 / 25%);
+  transform-origin: top right;
+  animation: notificationDropdownIn 0.25s ease both;
+}
+
+.adminNotificationModal::before {
+  position: absolute;
+  top: -8px;
+  right: 22px;
+  width: 16px;
+  height: 16px;
+  border-top: 1px solid var(--border, #e2e8f0);
+  border-left: 1px solid var(--border, #e2e8f0);
+  background: var(--surface, #ffffff);
+  content: "";
+  transform: rotate(45deg);
+}
+
+.adminNotificationHeader {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 18px 15px;
+  border-bottom: 1px solid var(--border, #e2e8f0);
+  background: var(--surface, #ffffff);
+}
+
+.adminNotificationHeader h2 {
+  margin: 0;
+  color: var(--text, #172033);
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+.adminNotificationClose {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface-soft, #f8fafc);
+  color: var(--muted, #64748b);
+  font-size: 23px;
+  line-height: 1;
+  transition: 0.2s ease;
+}
+
+.adminNotificationClose:hover {
+  background: #fee2e2;
+  color: #dc2626;
+  transform: rotate(90deg);
+}
+
+.adminNotificationList {
+  display: grid;
+  gap: 2px;
+  overflow-y: auto;
+  padding: 8px;
+  scrollbar-color: #cbd5e1 transparent;
+  scrollbar-width: thin;
+}
+
+.adminNotificationItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 11px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.adminNotificationItem:hover {
+  border-color: rgb(245 158 11 / 25%);
+  background: #fffbeb;
+  transform: translateX(2px);
+}
+
+.adminNotificationIcon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  place-items: center;
+  border-radius: 12px;
+  background: #fff7ed;
+  font-size: 19px;
+}
+
+.adminNotificationContent {
+  min-width: 0;
+  flex: 1;
+}
+
+.adminNotificationContent h4 {
+  margin: 0 0 4px;
+  overflow: hidden;
+  color: var(--text, #172033);
+  font-size: 14px;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.adminNotificationContent p {
+  margin: 0 0 6px;
+  overflow-wrap: anywhere;
+  color: var(--muted, #64748b);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.adminNotificationContent small {
+  display: block;
+  color: var(--muted, #64748b);
+  font-size: 11px;
+}
+
+.adminNotificationFooter {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  padding: 13px 16px;
+  border-top: 1px solid var(--border, #e2e8f0);
+  background: var(--surface-soft, #f8fafc);
+}
+
+.adminNotificationButton {
+  min-height: 36px;
+  padding: 8px 13px;
+  border-radius: 9px;
+  background: #e2e8f0;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 800;
+  transition: 0.2s ease;
+}
+
+.adminNotificationButton:hover {
+  background: #cbd5e1;
+  transform: translateY(-2px);
+}
+
+.adminNotificationButton.clear {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.adminNotificationButton.clear:hover {
+  background: #fecaca;
+}
+
+.adminNoNotifications {
+  display: grid;
+  min-height: 180px;
+  place-items: center;
+  align-content: center;
+  gap: 8px;
+  color: var(--muted, #64748b);
+  text-align: center;
+}
+
+.adminNoNotifications .icon {
+  font-size: 34px;
+  opacity: 0.65;
+}
+
+.adminNoNotifications p {
+  margin: 0;
+  font-size: 14px;
+}
+
+body.dark-mode .adminNotificationModal,
+body.dark-mode .adminNotificationHeader {
+  border-color: var(--border, #334155);
+  background: var(--surface, #172033);
+}
+
+body.dark-mode .adminNotificationModal::before {
+  border-color: var(--border, #334155);
+  background: var(--surface, #172033);
+}
+
+body.dark-mode .adminNotificationHeader h2,
+body.dark-mode .adminNotificationContent h4 {
+  color: #f8fafc;
+}
+
+body.dark-mode .adminNotificationItem:hover {
+  border-color: rgb(245 158 11 / 35%);
+  background: #263244;
+}
+
+body.dark-mode .adminNotificationIcon {
+  background: #292015;
+}
+
+body.dark-mode .adminNotificationFooter {
+  border-color: var(--border, #334155);
+  background: var(--surface-soft, #111827);
+}
+
+body.dark-mode .adminNotificationClose {
+  background: #263244;
+  color: #cbd5e1;
+}
+
+body.dark-mode .adminNotificationButton {
+  background: #334155;
+  color: #f8fafc;
+}
+
+body.dark-mode .adminNotificationButton.clear {
+  background: #451a1a;
+  color: #fecaca;
+}
+
+@media (max-width: 600px) {
+  .adminNotificationModal {
+    top: 68px;
+    right: 10px;
+    left: 10px;
+    width: auto;
+    max-height: calc(100vh - 85px);
+  }
+
+  .adminNotificationModal::before {
+    right: 70px;
+  }
+
+  .adminNotificationHeader {
+    padding: 15px;
+  }
+
+  .adminNotificationFooter {
+    justify-content: stretch;
+  }
+
+  .adminNotificationButton {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adminNotificationModal,
+  .adminNotificationItem,
+  .adminNotificationButton,
+  .adminNotificationClose {
+    animation: none;
+    transition: none;
+  }
+}
+
+@keyframes notificationDropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

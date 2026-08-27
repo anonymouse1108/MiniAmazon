@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Orders | Mini Amazon</title>
+    <link rel="icon" href="images/logo.png">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+
+    <link rel="stylesheet" href="assets/css/toast.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/orders.css">
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <h1 id="logo" tabindex="0">🛒 Mini Amazon</h1>
+        </div>
+
+        <a href="index.html" class="backBtn">
+            <span aria-hidden="true">←</span>
+            Continue Shopping
+        </a>
+    </header>
+
+    <main>
+        <section class="pageHeading" aria-labelledby="ordersTitle">
+            <h2 id="ordersTitle">📦 My Orders</h2>
+            <p>View and manage all your orders in one place.</p>
+        </section>
+
+        <section
+            id="ordersContainer"
+            aria-live="polite"
+            aria-label="Your orders">
+        </section>
+
+        <section
+            id="emptyOrders"
+            class="emptyOrders"
+            aria-live="polite"
+            hidden>
+            <div class="emptyOrdersIcon">📦</div>
+            <h2>No Orders Found</h2>
+            <p>Your completed orders will appear here.</p>
+            <a href="index.html" class="backBtn">
+                Start Shopping
+            </a>
+        </section>
+    </main>
+
+   
+<footer class="footer">
+
+    <div class="footer-top">
+
+        <div class="footer-column">
+
+            <h3>Mini Amazon</h3>
+
+            <p>
+                Shop smart with quality products at affordable prices.
+                Fast delivery, secure payments, and trusted service.
+            </p>
+
+        </div>
+
+        <div class="footer-column">
+
+            <h3>Quick Links</h3>
+
+            <a href="index.html">Home</a>
+            <a href="cart.html">Cart</a>
+            <a href="wishlist.html">Wishlist</a>
+            <a href="checkout.html">Checkout</a>
+
+        </div>
+
+        <div class="footer-column">
+
+            <h3>Customer Service</h3>
+
+            <a href="#">Help Center</a>
+            <a href="#">Returns</a>
+            <a href="#">Shipping</a>
+            <a href="track-order.html">📦 Track Order</a>
+
+        </div>
+
+        <div class="footer-column">
+
+            <h3>My Account</h3>
+
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+            <a href="orders.html">My Orders</a>
+            <a href="#">Settings</a>
+
+        </div>
+
+        <div class="footer-column">
+
+            <h3>Follow Us</h3>
+
+            <div class="socialIcons">
+
+                <a
+                    href="https://www.facebook.com/share/1924QHUTeP/"
+                    target="_blank"
+                    class="facebook"
+                    aria-label="Facebook"
+                >
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+
+                <a
+                    href="https://www.instagram.com/huzam_khurshid_wani?igsh=MWhwcjg1ZWZ2ZzcxZA=="
+                    target="_blank"
+                    class="instagram"
+                    aria-label="Instagram"
+                >
+                    <i class="fab fa-instagram"></i>
+                </a>
+
+                <a
+                    href="https://wa.me/"
+                    target="_blank"
+                    class="whatsapp"
+                    aria-label="WhatsApp"
+                >
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+
+                <a
+                    href="https://x.com/WaNiHuZaM1"
+                    target="_blank"
+                    class="twitter"
+                    aria-label="Twitter"
+                >
+                    <i class="fab fa-x-twitter"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <hr>
+
+    <div class="footer-bottom">
+
+        <p>
+            © 2026 Mini Amazon Store |
+            Designed & Developed by
+            <strong>Er. Huzam Khurshid Wani</strong>
+        </p>
+
+        <p>
+            Secure Shopping • Fast Delivery • Trusted Service
+        </p>
+
+    </div>
+
+</footer>
+<script src="assets/js/toast.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/orders.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>My Profile | Mini Amazon</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="assets/css/profile.css"
+    >
+
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo">
+
+            <h1
+                id="logo"
+                title="Go to Home"
+            >
+                🛒 Mini Amazon
+            </h1>
+
+        </div>
+
+        <a
+            href="index.html"
+            class="backBtn"
+        >
+            ← Back to Home
+        </a>
+
+    </header>
+
+    <section class="pageHeading">
+
+        <h2>
+            👤 My Profile
+        </h2>
+
+        <p>
+            Manage your personal information and account details.
+        </p>
+
+    </section>
+
+    <section class="profileDashboard">
+
+        <div class="profileSummary">
+
+            <div class="profileAvatar">
+
+                <img
+                    id="dashboardProfileImage"
+                    src="https://ui-avatars.com/api/?name=User&background=ff9900&color=ffffff&size=200"
+                    alt="Profile Photo"
+                >
+
+            </div>
+
+
+            <div class="profileSummaryInfo">
+
+                <h2 id="dashboardName">
+                    User
+                </h2>
+
+                <p id="dashboardEmail">
+                    user@example.com
+                </p>
+
+                <div class="accountStatus">
+
+                    <span class="statusDot"></span>
+
+                    Account Active
+
+                </div>
+
+                <p class="memberSince">
+
+                    Member since:
+                    <strong id="memberSince">
+                        2026
+                    </strong>
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="profileStats">
+            <div class="statCard">
+
+                <div class="statIcon ordersIcon">
+                    📦
+                </div>
+
+                <div class="statInfo">
+
+                    <h4>
+                        Total Orders
+                    </h4>
+
+                    <strong id="totalOrders">
+                        0
+                    </strong>
+
+                    <span>
+                        Orders placed
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="statCard">
+
+                <div class="statIcon wishlistIcon">
+                    ❤️
+                </div>
+
+                <div class="statInfo">
+
+                    <h4>
+                        Wishlist Items
+                    </h4>
+
+                    <strong id="totalWishlist">
+                        0
+                    </strong>
+
+                    <span>
+                        Saved products
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="statCard">
+
+                <div class="statIcon cartIcon">
+                    🛒
+                </div>
+
+                <div class="statInfo">
+
+                    <h4>
+                        Cart Items
+                    </h4>
+
+                    <strong id="totalCart">
+                        0
+                    </strong>
+
+                    <span>
+                        Items in cart
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="statCard">
+
+                <div class="statIcon spentIcon">
+                    💰
+                </div>
+
+                <div class="statInfo">
+
+                    <h4>
+                        Total Spent
+                    </h4>
+
+                    <strong id="totalSpent">
+                        ₹0
+                    </strong>
+
+                    <span>
+                        Successful purchases
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <main class="profileContainer">
+
+        <div class="profileCard">
+
+            <div class="profileFormHeader">
+
+                <div class="formHeaderIcon">
+                    👤
+                </div>
+
+                <div>
+
+                    <h3>
+                        Personal Information
+                    </h3>
+
+                    <p>
+                        Update your personal details and account information.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="profileImageSection">
+
+                <div class="profileImageWrapper">
+
+                    <img
+                        id="profileImage"
+                        src="https://ui-avatars.com/api/?name=User&background=ff9900&color=ffffff&size=200"
+                        alt="Profile Photo"
+                    >
+
+                    <label
+                        for="imageInput"
+                        class="changePhotoBtn"
+                    >
+                        📷 Change Photo
+                    </label>
+
+                </div>
+
+                <input
+                    type="file"
+                    id="imageInput"
+                    accept="image/png,image/jpeg,image/jpg"
+                    hidden
+                >
+
+                <p class="photoHint">
+
+                    JPG, PNG or JPEG •
+                    Maximum recommended size 300×300
+
+                </p>
+
+            </div>
+
+            <form id="profileForm">
+
+                <div class="formGrid">
+
+                    <div class="formGroup fullWidth">
+
+                        <label for="fullName">
+
+                            <span>👤</span>
+
+                            Full Name
+
+                        </label>
+
+                        <input
+                            type="text"
+                            id="fullName"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                        >
+
+                    </div>
+
+                    <div class="formGroup fullWidth">
+
+                        <label for="email">
+
+                            <span>📧</span>
+
+                            Email Address
+
+                        </label>
+
+                        <div class="inputWithIcon">
+
+                            <input
+                                type="email"
+                                id="email"
+                                placeholder="Your email address"
+                                readonly
+                            >
+
+                            <span class="inputLock">
+                                🔒
+                            </span>
+
+                        </div>
+
+                        <small>
+                            Email address cannot be changed.
+                        </small>
+
+                    </div>
+
+                    <div class="formGroup">
+
+                        <label for="phone">
+
+                            <span>📱</span>
+
+                            Phone Number
+
+                        </label>
+
+                        <input
+                            type="text"
+                            id="phone"
+                            placeholder="Enter phone number"
+                            autocomplete="tel"
+                        >
+
+                    </div>
+
+
+                    <div class="formGroup">
+
+                        <label for="city">
+
+                            <span>🏙️</span>
+
+                            City
+
+                        </label>
+
+                        <input
+                            type="text"
+                            id="city"
+                            placeholder="Enter city"
+                            autocomplete="address-level2"
+                        >
+
+                    </div>
+
+                    <div class="formGroup fullWidth">
+
+                        <label for="address">
+
+                            <span>🏠</span>
+
+                            Address
+
+                        </label>
+
+                        <textarea
+                            id="address"
+                            placeholder="Enter your complete address"
+                            autocomplete="street-address"
+                        ></textarea>
+
+                    </div>
+
+
+
+                    <div class="formGroup">
+
+                        <label for="state">
+
+                            <span>📍</span>
+
+                            State
+
+                        </label>
+
+                        <input
+                            type="text"
+                            id="state"
+                            placeholder="Enter state"
+                            autocomplete="address-level1"
+                        >
+
+                    </div>
+
+
+                    <div class="formGroup">
+
+                        <label for="pincode">
+
+                            <span>📮</span>
+
+                            Pincode
+
+                        </label>
+
+                        <input
+                            type="text"
+                            id="pincode"
+                            placeholder="Enter pincode"
+                            inputmode="numeric"
+                            autocomplete="postal-code"
+                        >
+
+                    </div>
+
+                </div>
+
+                <div class="profileActions">
+
+                    <button
+                        type="submit"
+                        id="saveBtn"
+                    >
+                        💾 Save Changes
+                    </button>
+
+                    <button
+                        type="button"
+                        id="logoutBtn"
+                    >
+                        🚪 Logout
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+    <footer>
+
+        <div class="footer-top">
+
+            <div class="footer-column">
+
+                <h3>
+                    Mini Amazon
+                </h3>
+
+                <p>
+                    Shop smart with quality products at affordable prices.
+                    Fast delivery, secure payments, and trusted service.
+                </p>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>
+                    Quick Links
+                </h3>
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <a href="cart.html">
+                    Cart
+                </a>
+
+                <a href="wishlist.html">
+                    Wishlist
+                </a>
+
+                <a href="checkout.html">
+                    Checkout
+                </a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>
+                    Customer Service
+                </h3>
+
+                <a href="#">
+                    Help Center
+                </a>
+
+                <a href="#">
+                    Returns
+                </a>
+
+                <a href="#">
+                    Shipping
+                </a>
+
+                <a href="track-order.html">
+                    📦 Track Order
+                </a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>
+                    My Account
+                </h3>
+
+                <a href="login.html">
+                    Login
+                </a>
+
+                <a href="register.html">
+                    Register
+                </a>
+
+                <a href="orders.html">
+                    My Orders
+                </a>
+
+                <a href="profile.html">
+                    Settings
+                </a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>
+                    Follow Us
+                </h3>
+
+                <div class="socialIcons">
+
+                    <a
+                        href="https://www.facebook.com/share/1924QHUTeP/"
+                        target="_blank"
+                        class="facebook"
+                        aria-label="Facebook"
+                    >
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+
+                    <a
+                        href="https://www.instagram.com/huzam_khurshid_wani?igsh=MWhwcjg1ZWZ2ZzcxZA=="
+                        target="_blank"
+                        class="instagram"
+                        aria-label="Instagram"
+                    >
+                        <i class="fab fa-instagram"></i>
+                    </a>
+
+                    <a
+                        href="https://wa.me/"
+                        target="_blank"
+                        class="whatsapp"
+                        aria-label="WhatsApp"
+                    >
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+
+                    <a
+                        href="https://x.com/WaNiHuZaM1"
+                        target="_blank"
+                        class="twitter"
+                        aria-label="Twitter"
+                    >
+                        <i class="fab fa-x-twitter"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <hr>
+
+
+        <div class="footer-bottom">
+
+            <p>
+
+                © 2026 Mini Amazon Store |
+
+                Designed & Developed by
+
+                <strong>
+                    Er. Huzam Khurshid Wani
+                </strong>
+
+            </p>
+
+            <p>
+                Secure Shopping •
+                Fast Delivery •
+                Trusted Service
+            </p>
+
+        </div>
+
+    </footer>
+
+    <script src="assets/js/toast.js"></script>
+
+    <script src="assets/js/profile.js"></script>
+
+</body>
+
+</html>

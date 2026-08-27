@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<title>Checkout | Mini Amazon</title>
+<link rel="stylesheet" href="assets/css/toast.css">
+<link rel="icon" href="images/logo.png">
+
+    <link rel="stylesheet" href="assets/css/checkout.css">
+
+</head>
+
+<body>
+
+<header>
+<div class="logo">
+<h1 id="logo">🛒 Mini Amazon</h1>
+</div>
+
+    <a href="cart.html" class="backBtn">
+        ← Back to Cart
+    </a>
+
+</header>
+<main>
+<div class="container">
+
+    <!-- LEFT SECTION -->
+
+    <div class="leftSection">
+
+        <h2>Delivery Address</h2>
+
+        <form id="customerForm">
+
+            <label>Full Name</label>
+            <input type="text" id="fullName">
+
+            <label>Phone Number</label>
+            <input type="text" id="phone">
+
+            <label>Email</label>
+            <input type="email" id="email">
+
+            <label>Address</label>
+            <textarea id="address"></textarea>
+
+            <label>City</label>
+            <input type="text" id="city">
+
+            <label>State</label>
+            <input type="text" id="state">
+
+            <label>Pincode</label>
+            <input type="text" id="pincode">
+
+        </form>
+
+        <hr><br>
+
+        <h2>Shopping Items</h2>
+
+        <div id="checkoutItems"></div>
+
+        <hr><br>
+
+        <h2>Delivery Option</h2>
+
+        <div class="deliveryOptions">
+
+            <label>
+                <input type="radio" name="delivery" value="50" checked>
+                Standard Delivery (₹50)
+            </label>
+
+            <label>
+                <input type="radio" name="delivery" value="100">
+                Express Delivery (₹100)
+            </label>
+
+            <label>
+                <input type="radio" name="delivery" value="200">
+                Same Day Delivery (₹200)
+            </label>
+
+        </div>
+
+        <p>
+            Delivery Charge :
+            <b id="deliveryCharge">₹50</b>
+        </p>
+
+        <hr><br>
+
+        <!-- PAYMENT -->
+
+        <div class="paymentSection">
+
+            <h2>Payment Method</h2>
+
+            <label class="paymentOption">
+                <input type="radio"
+                       name="payment"
+                       value="Cash on Delivery"
+                       checked>
+                💵 Cash on Delivery
+            </label>
+
+            <label class="paymentOption">
+                <input type="radio"
+                       name="payment"
+                       value="UPI">
+                📱 UPI
+            </label>
+
+            <label class="paymentOption">
+                <input type="radio"
+                       name="payment"
+                       value="Card">
+                💳 Credit / Debit Card
+            </label>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT SECTION -->
+
+    <div class="rightSection">
+
+        <h2>Order Summary</h2>
+
+        <div class="summary">
+
+            <div class="row">
+                <span>Total Items</span>
+                <span id="totalItems">0</span>
+            </div>
+
+            <div class="row">
+                <span>Subtotal</span>
+                <span id="subtotal">₹0</span>
+            </div>
+
+            <div class="row">
+                <span>Delivery</span>
+                <span id="delivery">₹50</span>
+            </div>
+
+            <hr>
+
+            <div class="row total">
+                <span>Total</span>
+                <span id="grandTotal">₹0</span>
+            </div>
+
+            <button id="continueBtn">
+                Continue
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+</main>
+<footer class="footer">
+
+    <div class="footer-top">
+
+        <div class="footer-column">
+
+            <h3>Mini Amazon</h3>
+
+            <p>
+                Shop smart with quality products at affordable prices.
+                Fast delivery, secure payments, and trusted service.
+            </p>
+
+        </div>
+
+        <div class="footer-column">
+
+            <h3>Quick Links</h3>
+
+            <a href="index.html">Home</a>
+            <a href="cart.html">Cart</a>
+            <a href="wishlist.html">Wishlist</a>
+            <a href="checkout.html">Checkout</a>
+
+        </div>
+
+        <div class="footer-column">
+
+            <h3>Customer Service</h3>
+
+            <a href="#">Help Center</a>
+            <a href="#">Returns</a>
+            <a href="#">Shipping</a>
+            <a href="track-order.html">📦 Track Order</a>
+
+        </div>
+
+        <div class="footer-column">
+
+            <h3>My Account</h3>
+
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+            <a href="orders.html">My Orders</a>
+            <a href="#">Settings</a>
+
+        </div>
+
+        <div class="footer-column">
+
+            <h3>Follow Us</h3>
+
+            <div class="socialIcons">
+
+                <a
+                    href="https://www.facebook.com/share/1924QHUTeP/"
+                    target="_blank"
+                    class="facebook"
+                    aria-label="Facebook"
+                >
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+
+                <a
+                    href="https://www.instagram.com/huzam_khurshid_wani?igsh=MWhwcjg1ZWZ2ZzcxZA=="
+                    target="_blank"
+                    class="instagram"
+                    aria-label="Instagram"
+                >
+                    <i class="fab fa-instagram"></i>
+                </a>
+
+                <a
+                    href="https://wa.me/"
+                    target="_blank"
+                    class="whatsapp"
+                    aria-label="WhatsApp"
+                >
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+
+                <a
+                    href="https://x.com/WaNiHuZaM1"
+                    target="_blank"
+                    class="twitter"
+                    aria-label="Twitter"
+                >
+                    <i class="fab fa-x-twitter"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <hr>
+
+    <div class="footer-bottom">
+
+        <p>
+            © 2026 Mini Amazon Store |
+            Designed & Developed by
+            <strong>Er. Huzam Khurshid Wani</strong>
+        </p>
+
+        <p>
+            Secure Shopping • Fast Delivery • Trusted Service
+        </p>
+
+    </div>
+
+</footer>
+<script src="assets/js/toast.js"></script>
+<script src="assets/js/auth.js"></script>
+
+<script src="assets/js/userNotifications.js"></script>
+<script src="assets/js/adminNotifications.js"></script>
+
+<script src="assets/js/cartFunctions.js"></script>
+<script src="assets/js/ordersFunctions.js"></script>
+
+<script src="assets/js/checkout.js"></script>
+
+</body>
+
+</html>

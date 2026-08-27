@@ -1,0 +1,602 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+:root {
+    --navy: #131921;
+    --navy-light: #232f3e;
+    --orange: #ff9900;
+    --orange-dark: #e68a00;
+    --page-bg: #f3f3f3;
+    --white: #ffffff;
+    --text: #222;
+    --muted: #666;
+    --shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+    --soft-border: #e6e6e6;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f7f9fc, #eef2f7);
+    color: var(--text);
+    line-height: 1.5;
+    overflow-x: hidden;
+}
+
+header {
+    background: linear-gradient(135deg, var(--navy), var(--navy-light));
+    color: var(--white);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 40px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.18);
+}
+
+.logo h1 {
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.logo h1:hover {
+    color: var(--orange);
+}
+
+.backBtn {
+    text-decoration: none;
+    color: var(--white);
+    background: linear-gradient(135deg, var(--orange), #ffb347);
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: 0.3s;
+    white-space: nowrap;
+}
+
+.backBtn:hover {
+    background: linear-gradient(135deg, var(--orange-dark), var(--orange));
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(255, 153, 0, 0.22);
+}
+
+.container {
+    width: min(95%, 1400px);
+    margin: 30px auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.leftSection,
+.rightSection {
+    background: var(--white);
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.rightSection {
+    position: sticky;
+    top: 100px;
+    height: fit-content;
+}
+
+#customerForm {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 20px 0 30px;
+}
+
+#customerForm label {
+    font-weight: bold;
+    color: var(--navy-light);
+}
+
+#customerForm input,
+#customerForm textarea {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #ddd;
+    border-radius: 12px;
+    font-size: 16px;
+    background: #fff;
+    transition: 0.3s;
+}
+
+#customerForm textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+#customerForm input:focus,
+#customerForm textarea:focus {
+    border-color: var(--orange);
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(255, 153, 0, 0.15);
+}
+
+.checkoutCard {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 18px;
+    margin-bottom: 18px;
+    background: #fff;
+    border: 1px solid #eef1f5;
+    border-radius: 16px;
+    transition: 0.25s ease;
+}
+
+.checkoutCard:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.1);
+}
+
+.checkoutCard img {
+    width: 140px;
+    height: 140px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.info {
+    flex: 1;
+    min-width: 0;
+}
+
+.info h3 {
+    margin-bottom: 8px;
+    font-size: 22px;
+    color: var(--text);
+}
+
+.price {
+    color: #b12704;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.info p {
+    margin: 6px 0;
+    color: #444;
+}
+
+.deliveryOptions {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 25px 0;
+}
+
+.deliveryOptions label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    background: #fff;
+    border: 2px solid #ddd;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.deliveryOptions label:hover {
+    border-color: var(--orange);
+    background: #fffaf2;
+    transform: translateX(3px);
+}
+
+.deliveryOptions input {
+    transform: scale(1.15);
+}
+
+.summary {
+    margin-top: 10px;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 16px 0;
+    font-size: 16px;
+    gap: 12px;
+}
+
+.summary hr {
+    margin: 20px 0;
+    border: none;
+    border-top: 1px solid #ddd;
+}
+
+.total {
+    font-size: 24px;
+    font-weight: bold;
+    color: #b12704;
+}
+
+#continueBtn {
+    width: 100%;
+    padding: 16px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ffd814, #f7ca00);
+    color: #111;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#continueBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+#deliveryCharge,
+#delivery {
+    color: #008000;
+    font-weight: bold;
+}
+
+.paymentSection {
+    background: var(--white);
+    margin-top: 30px;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.paymentSection h2 {
+    margin-bottom: 18px;
+    color: var(--navy-light);
+}
+
+.paymentOption {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    margin-bottom: 14px;
+    background: #fff;
+    border: 2px solid #ddd;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.paymentOption:hover {
+    border-color: var(--orange);
+    background: #fff8e8;
+    transform: translateX(4px);
+}
+
+.paymentOption input {
+    transform: scale(1.15);
+}
+
+.footer {
+    background: var(--navy);
+    color: var(--white);
+    margin-top: 60px;
+}
+
+.footer-top {
+    width: min(95%, 1400px);
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+    padding: 50px 0;
+}
+
+.footer-column h3 {
+    color: var(--orange);
+    margin-bottom: 18px;
+    font-size: 22px;
+}
+
+.footer-column p {
+    color: #ddd;
+    line-height: 1.8;
+}
+
+.footer-column a {
+    display: block;
+    color: #ddd;
+    text-decoration: none;
+    margin: 10px 0;
+    transition: 0.3s;
+}
+
+.footer-column a:hover {
+    color: var(--orange);
+    padding-left: 8px;
+}
+
+.socialIcons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.socialIcons a {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    text-decoration: none;
+    font-size: 22px;
+    transition: 0.3s;
+}
+
+.facebook {
+    background: #1877f2;
+}
+
+.instagram {
+    background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af, #515bd4);
+}
+
+.whatsapp {
+    background: #25d366;
+}
+
+.twitter {
+    background: #000;
+}
+
+.socialIcons a:hover {
+    transform: translateY(-8px) scale(1.1);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.footer hr {
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding: 25px;
+}
+
+.footer-bottom p {
+    color: #ddd;
+    margin: 8px 0;
+}
+
+.footer-bottom strong {
+    color: var(--orange);
+}
+
+@media (max-width: 1200px) {
+    .container {
+        gap: 20px;
+    }
+
+    .leftSection,
+    .rightSection {
+        padding: 24px;
+    }
+
+    .checkoutCard img {
+        width: 120px;
+        height: 120px;
+    }
+}
+
+@media (max-width: 992px) {
+    header {
+        padding: 18px 20px;
+    }
+
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .rightSection {
+        position: static;
+        width: 100%;
+    }
+
+    .footer-top {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 14px;
+        text-align: center;
+        padding: 16px;
+    }
+
+    .backBtn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .container {
+        width: 95%;
+        margin: 20px auto;
+    }
+
+    .leftSection,
+    .rightSection {
+        padding: 20px;
+    }
+
+    .checkoutCard {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .checkoutCard img {
+        width: 120px;
+        height: 120px;
+    }
+
+    .info {
+        width: 100%;
+    }
+
+    .row {
+        font-size: 15px;
+    }
+
+    .total {
+        font-size: 22px;
+    }
+
+    .paymentSection {
+        padding: 20px;
+    }
+
+    .paymentOption,
+    .deliveryOptions label {
+        padding: 14px;
+    }
+
+    #customerForm input,
+    #customerForm textarea {
+        font-size: 15px;
+    }
+
+    #continueBtn {
+        font-size: 16px;
+        padding: 15px;
+    }
+
+    .footer-top {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .socialIcons {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        font-size: 14px;
+    }
+
+    header {
+        padding: 14px;
+    }
+
+    .logo h1 {
+        font-size: 24px;
+    }
+
+    .container {
+        width: 100%;
+        padding: 10px;
+        margin: 15px auto;
+    }
+
+    .leftSection,
+    .rightSection {
+        padding: 15px;
+        border-radius: 14px;
+    }
+
+    .checkoutCard {
+        padding: 14px;
+    }
+
+    .checkoutCard img {
+        width: 90px;
+        height: 90px;
+    }
+
+    .info h3 {
+        font-size: 18px;
+    }
+
+    .price {
+        font-size: 18px;
+    }
+
+    .row {
+        font-size: 14px;
+    }
+
+    .total {
+        font-size: 18px;
+    }
+
+    #customerForm input,
+    #customerForm textarea {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    #continueBtn {
+        padding: 14px;
+        font-size: 15px;
+    }
+
+    .socialIcons a {
+        width: 45px;
+        height: 45px;
+        font-size: 20px;
+    }
+
+    .footer-column h3 {
+        font-size: 20px;
+    }
+
+    .footer-bottom {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 360px) {
+    .logo h1 {
+        font-size: 20px;
+    }
+
+    .checkoutCard img {
+        width: 80px;
+        height: 80px;
+    }
+
+    .info h3 {
+        font-size: 16px;
+    }
+
+    .price {
+        font-size: 16px;
+    }
+
+    #continueBtn {
+        font-size: 14px;
+    }
+
+    .socialIcons a {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+}

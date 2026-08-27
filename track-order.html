@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Track Order - Mini Amazon</title>
+
+    <link
+        rel="stylesheet"
+        href="assets/css/style.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="assets/css/toast.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+
+        <h1 id="logo" title="Go to Home">
+            🛒 Mini Amazon
+        </h1>
+
+    </div>
+
+    <div class="cart">
+
+        <button
+            id="backHomeBtn"
+            class="dark-mode-btn"
+        >
+            🏠 Home
+        </button>
+
+    </div>
+
+</header>
+
+
+<main class="track-order-page">
+
+    <section class="track-order-container">
+
+        <div class="track-header">
+
+            <div class="track-icon">
+                📦
+            </div>
+
+            <h1>
+                Track Your Order
+            </h1>
+
+            <p>
+                Enter your Order ID to check delivery status.
+            </p>
+
+        </div>
+
+
+        <div class="track-search">
+
+            <input
+                type="text"
+                id="orderIdInput"
+                placeholder="Enter Order ID e.g. ORD-1001"
+            >
+
+            <button id="trackOrderBtn">
+                <i class="fa-solid fa-location-dot"></i>
+                Track Order
+            </button>
+
+        </div>
+
+
+        <p
+            id="trackMessage"
+            class="track-message"
+        ></p>
+
+
+        <div
+            id="trackingResult"
+            class="tracking-result"
+        >
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<script src="assets/js/auth.js"></script>
+
+<script src="assets/js/toast.js"></script>
+
+<script src="assets/js/track-order.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login | Mini Amazon</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background:
+        linear-gradient(135deg, rgba(255, 153, 0, 0.9), rgba(30, 41, 59, 0.95)),
+        url("https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1600&q=80")
+        center/cover no-repeat;
+    }
+
+    .loginWrapper {
+      width: 100%;
+      max-width: 430px;
+    }
+
+    .loginCard {
+      padding: 42px 35px;
+      color: #fff;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 24px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(15px);
+    }
+
+    .logo {
+      width: 78px;
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      color: #fff;
+      font-size: 35px;
+      background: linear-gradient(135deg, #ff9900, #ffb84d);
+      border-radius: 50%;
+      box-shadow: 0 10px 25px rgba(255, 153, 0, 0.4);
+    }
+
+    .loginCard h1 {
+      margin-bottom: 8px;
+      font-size: 30px;
+    }
+
+    .loginCard .subtitle {
+      margin-bottom: 30px;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 14px;
+    }
+
+    #adminLoginForm {
+      text-align: left;
+    }
+
+    .inputGroup {
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .inputGroup i {
+      position: absolute;
+      top: 50%;
+      left: 16px;
+      color: #ff9900;
+      transform: translateY(-50%);
+    }
+
+    .inputGroup input {
+      width: 100%;
+      height: 52px;
+      padding: 0 16px 0 48px;
+      color: #fff;
+      font-size: 15px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 12px;
+      outline: none;
+    }
+
+    .inputGroup input::placeholder {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .inputGroup input:focus {
+      border-color: #ffb84d;
+      box-shadow: 0 0 0 3px rgba(255, 153, 0, 0.2);
+    }
+
+    #adminLoginBtn {
+      width: 100%;
+      height: 52px;
+      margin-top: 8px;
+      color: #fff;
+      font-size: 16px;
+      font-weight: bold;
+      background: linear-gradient(135deg, #ff9900, #e87500);
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    #adminLoginBtn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(255, 153, 0, 0.35);
+    }
+
+    .loginFooter {
+      margin-top: 25px;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 13px;
+    }
+
+    @media (max-width: 480px) {
+      .loginCard {
+        padding: 32px 22px;
+      }
+
+      .loginCard h1 {
+        font-size: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="loginWrapper">
+    <section class="loginCard">
+      <div class="logo">
+        <i class="fa-solid fa-lock"></i>
+      </div>
+
+      <h1>Admin Login</h1>
+      <p class="subtitle">Sign in to manage your Mini Amazon store</p>
+
+      <form id="adminLoginForm">
+        <div class="inputGroup">
+          <i class="fa-solid fa-envelope"></i>
+          <input
+            type="email"
+            id="adminEmail"
+            placeholder="Enter admin email"
+            autocomplete="username"
+            required
+          >
+        </div>
+
+        <div class="inputGroup">
+          <i class="fa-solid fa-key"></i>
+          <input
+            type="password"
+            id="adminPassword"
+            placeholder="Enter password"
+            autocomplete="current-password"
+            required
+          >
+        </div>
+
+        <button type="submit" id="adminLoginBtn">
+          <i class="fa-solid fa-right-to-bracket"></i>
+          Login to Dashboard
+        </button>
+      </form>
+
+      <p class="loginFooter">
+        <i class="fa-solid fa-shield-halved"></i>
+        Secure administrator access
+      </p>
+    </section>
+  </main>
+
+  <script src="assets/js/admin-login.js"></script>
+</body>
+</html>
